@@ -6,18 +6,19 @@ def to_receipt(text):
     menu = answer["menu"]
     if type(menu) == dict:
         menu = [menu]
-    print(menu)
+    
     items = []
     for m in menu:
-        items.append(Item(name=m["nm"], price=m["price"]))
+        items.append(Item(name=m["nm"], price=m.get("price")))
 
-    total = answer["total"]["total_price"]
+    total = answer["total"].get("total_price")
 
     return Receipt(items=items, total=total)
 
 
-data = load_dataset("naver-clova-ix/cord-v2", split="train")
+if __name__ == "__main__":
+    data = load_dataset("naver-clova-ix/cord-v2", split="train")
 
-for i in range(5):
-    receipt = to_receipt(data[i]["ground_truth"])
-    print(receipt)
+    for i in range(5):
+        receipt = to_receipt(data[i]["ground_truth"])
+        print(receipt)
