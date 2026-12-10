@@ -1,0 +1,6 @@
+{
+  "model": "A: OpenCV + Tesseract + regex",
+  "receipts": 100,
+  "f1": 0.1474857723577236,
+  "seconds_per_receipt": 0.19816439867019653
+}
