@@ -4,7 +4,6 @@
 
 **AI reads receipts, checks them, and sends only the doubtful ones to a human.**
 
-![Demo](docs/demo.gif)
 
 ## The problem
 Ravi (a fictional accounts clerk) types 500 receipts a day into Excel by hand.
