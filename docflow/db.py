@@ -1,10 +1,10 @@
 import hashlib
+import os
 
 import psycopg
 from psycopg.types.json import Jsonb
 
-DB_URL = "postgresql://docflow:docflow@localhost:5432/docflow"
-
+DB_URL = os.environ.get("DB_URL", "postgresql://docflow:docflow@localhost:5432/docflow")
 
 def connect():
     return psycopg.connect(DB_URL, autocommit=True)

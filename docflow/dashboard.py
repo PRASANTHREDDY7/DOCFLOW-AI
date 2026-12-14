@@ -1,10 +1,12 @@
+import os
+
 import httpx
 import pandas as pd
 import streamlit as st
 
 from docflow import db
 
-API_URL = "http://127.0.0.1:8000/extract"
+API_URL = os.environ.get("API_URL", "http://127.0.0.1:8000/extract")
 HUMAN_COST_USD = 0.50  
 
 st.set_page_config(page_title="DocFlow AI", page_icon="🧾", layout="wide")
