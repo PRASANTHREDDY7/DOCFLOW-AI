@@ -1,0 +1,7 @@
+{
+  "model": "C: Donut-base + LoRA (fine-tuned on CORD-v2 train)",
+  "receipts": 100,
+  "f1": 0.7674866022238481,
+  "seconds_per_receipt": 1.004763901233673,
+  "failed": 0
+}

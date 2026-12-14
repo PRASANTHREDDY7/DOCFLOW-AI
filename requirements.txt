@@ -4,3 +4,7 @@ pillow>=10.0
 opencv-python>=4.9
 pytesseract>=0.3
 ollama>=0.4
+torch>=2.5
+transformers>=4.45
+peft>=0.15
+sentencepiece>=0.2
