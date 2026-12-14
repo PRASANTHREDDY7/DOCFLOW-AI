@@ -15,8 +15,6 @@ BASE = "naver-clova-ix/donut-base"
 ADAPTER = "model/donut-lora"
 DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
 
-
-# 1. Model load (Kaggle lo chesinde, plus mana adapter)
 processor = DonutProcessor.from_pretrained(ADAPTER)
 
 config = VisionEncoderDecoderConfig.from_pretrained(BASE)
@@ -33,7 +31,6 @@ model.to(DEVICE)
 model.eval()
 
 
-# 2. Donut tags text → mana Receipt
 def tags_to_receipt(text):
     items = []
     for block in re.findall(r"<s_item>(.*?)</s_item>", text):
@@ -51,19 +48,34 @@ def tags_to_receipt(text):
     return Receipt(items=items)
 
 
-# 3. Photo ichhi, Receipt teesuko
-def predict(image):
+def predict_with_confidence(image):
     pixel_values = processor(image.convert("RGB"), return_tensors="pt").pixel_values.to(DEVICE)
     start = torch.tensor([[model.config.decoder_start_token_id]]).to(DEVICE)
 
     with torch.no_grad():
-        output = model.generate(pixel_values=pixel_values, decoder_input_ids=start, max_length=512)
+        output = model.generate(
+            pixel_values=pixel_values,
+            decoder_input_ids=start,
+            max_length=512,
+            output_scores=True,
+            return_dict_in_generate=True,
+        )
 
-    text = processor.tokenizer.decode(output[0])
-    return tags_to_receipt(text)
+    lowest = 1.0
+    for step in range(len(output.scores)):
+        probs = torch.softmax(output.scores[step][0], dim=-1)
+        chosen = output.sequences[0][step + 1]
+        p = probs[chosen].item()
+        if p < lowest:
+            lowest = p
+
+    text = processor.tokenizer.decode(output.sequences[0])
+    return tags_to_receipt(text), lowest
 
 
-# 4. Final exam: 100 test receipts
+def predict(image):
+    receipt, confidence = predict_with_confidence(image)
+    return receipt
 if __name__ == "__main__":
     test = load_dataset("naver-clova-ix/cord-v2", split="test")
 
